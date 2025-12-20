@@ -1,0 +1,9 @@
+[project]
+name = "real-python"
+version = "0.1.0"
+description = "A first project, using the Real Python tutorial."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pygame-ce>=2.5.6",
+]
