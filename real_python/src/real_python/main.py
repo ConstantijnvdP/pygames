@@ -1,5 +1,7 @@
 import pygame
 
+from real_python.player import Player
+
 from pygame.locals import (
     K_ESCAPE,
     KEYDOWN,
@@ -8,14 +10,16 @@ from pygame.locals import (
 
 
 def main():
-    pygame.init()
-
-    # Define constants for the screen width and height
     SCREEN_WIDTH = 800
     SCREEN_HEIGHT = 600
 
+    pygame.init()
+
     # Create the screen object
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # Init the player
+    player = Player()
 
     running = True
     # Game loop
@@ -33,16 +37,8 @@ def main():
         # Create background
         screen.fill((255, 255, 255))
 
-        # Create a surface
-        surf = pygame.Surface((50, 50))
-        surf.fill((0, 0, 0))
-
-        # Draw surf onto screen
-        surf_loc = (
-            (SCREEN_WIDTH - surf.get_width()) / 2,
-            (SCREEN_HEIGHT - surf.get_height()) / 2,
-        )
-        screen.blit(surf, surf_loc)
+        # Draw player on screen
+        screen.blit(player.surf, (SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2))
 
         # rect = surf.get_rect()
         pygame.display.flip()
