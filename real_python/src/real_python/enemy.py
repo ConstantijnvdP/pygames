@@ -1,9 +1,8 @@
 import random
+import pygame
 
-from real_python.character import Character
 
-
-class Enemy(Character):
+class Enemy(pygame.sprite.Sprite):
     """A sprite for an enemy"""
 
     def __init__(self, screen_width: int, screen_height: int):
@@ -13,21 +12,22 @@ class Enemy(Character):
             screen_width: pixel width of the game area
             screen_height: pixel height of the game area
         """
-        red = (180, 0, 0)
+        super().__init__()
+
         width = 20
         height = 10
+        self.surf = pygame.Surface((width, height))
+
+        white = (255, 255, 255)
+        self.surf.fill(white)
+
         random_spawn_loc = (
             random.randint(screen_width + 20, screen_width + 100),
             random.randint(0, screen_height),
         )
-        speed = random.randint(5, 20)
-        super().__init__(
-            color=red,
-            width=width,
-            height=height,
-            spawn_loc=random_spawn_loc,
-            speed=speed,
-        )
+        self.rect = self.surf.get_rect(center=random_spawn_loc)
+
+        self.speed = random.randint(5, 20)
 
     def update(self):
         self.rect.move_ip(-self.speed, 0)

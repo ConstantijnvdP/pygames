@@ -1,3 +1,4 @@
+import pygame
 from pygame.locals import (
     K_UP,
     K_DOWN,
@@ -5,10 +6,8 @@ from pygame.locals import (
     K_RIGHT,
 )
 
-from real_python.character import Character
 
-
-class Player(Character):
+class Player(pygame.sprite.Sprite):
     """A sprite for the player character"""
 
     def __init__(self, wasd_bound: tuple[int]):
@@ -23,23 +22,14 @@ class Player(Character):
             f"wasd_bound expects a tuple of 4 ints, got {wasd_bound}."
         )
 
-        tyrian_purple = (102, 2, 60)
-        width = 75
-        height = 25
-        super().__init__(
-            color=tyrian_purple,
-            width=width,
-            height=height,
-            spawn_loc=(width // 2, height // 2),
-            speed=5,
-        )
-
         # Set bounds
         self.top_bound = wasd_bound[0]
         self.left_bound = wasd_bound[1]
         self.bottom_bound = wasd_bound[2]
         self.right_bound = wasd_bound[3]
 
+        width = 75
+        height = 25
         # Check that character fits in bounds
         assert width <= self.right_bound - self.left_bound, (
             f"Character width ({width}) does not fit in bounds [{self.left_bound}, {self.right_bound}]"
@@ -47,6 +37,18 @@ class Player(Character):
         assert height <= self.bottom_bound - self.top_bound, (
             f"Character height ({height}) does not fit in bounds [{self.bottom_bound}, {self.top_bound}]"
         )
+
+        super().__init__()
+        self.surf = pygame.Surface((width, height))
+
+        # Color the character Tyrian purple :)
+        tyrian_purple = (102, 2, 60)
+        self.surf.fill(tyrian_purple)
+
+        spawn_loc = ((width // 2, height // 2),)
+        self.rect = self.surf.get_rect(center=spawn_loc)
+
+        self.speed = 5
 
     def move(self, pressed_keys: dict):
         # Move the character sprite based on pressed keys
