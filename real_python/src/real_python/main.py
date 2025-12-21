@@ -9,6 +9,20 @@ from pygame.locals import (
 )
 
 
+def check_close_game() -> bool:
+    # Check for game closing event
+    for event in pygame.event.get():
+        if event.type == KEYDOWN:
+            # key pressed
+            if event.key == K_ESCAPE:
+                return True
+        elif event.type == QUIT:
+            # close window button clicked
+            return True
+
+    return False
+
+
 def main():
     SCREEN_WIDTH = 800
     SCREEN_HEIGHT = 600
@@ -24,15 +38,8 @@ def main():
     running = True
     # Game loop
     while running:
-        # Check for game closing event
-        for event in pygame.event.get():
-            if event.type == KEYDOWN:
-                # key pressed
-                if event.key == K_ESCAPE:
-                    running = False
-            elif event.type == QUIT:
-                # close window button clicked
-                running = False
+        if check_close_game():
+            break
 
         # Create background
         screen.fill((255, 255, 255))
