@@ -29,10 +29,8 @@ def main():
 
     pygame.init()
 
-    # Create the screen object
+    # Init assets
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-
-    # Init the player
     player = Player()
 
     running = True
@@ -41,11 +39,15 @@ def main():
         if check_close_game():
             break
 
+        # Move player
+        pressed_keys = pygame.key.get_pressed()
+        player.update(pressed_keys)
+
         # Create background
         screen.fill((255, 255, 255))
 
         # Draw player on screen
-        screen.blit(player.surf, (SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2))
+        screen.blit(player.surf, player.rect)
 
         # rect = surf.get_rect()
         pygame.display.flip()
