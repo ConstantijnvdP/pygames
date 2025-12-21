@@ -12,5 +12,3 @@ repos:
     - id: ruff-check
     # Run the formatter.
     - id: ruff-format
-      args: [--preview]
-      language_version: python3.13
