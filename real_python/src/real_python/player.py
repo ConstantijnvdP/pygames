@@ -1,3 +1,4 @@
+from pathlib import Path
 import pygame
 from pygame.locals import (
     K_UP,
@@ -39,11 +40,9 @@ class Player(pygame.sprite.Sprite):
         )
 
         super().__init__()
-        self.surf = pygame.Surface((width, height))
 
-        # Color the character Tyrian purple :)
-        tyrian_purple = (102, 2, 60)
-        self.surf.fill(tyrian_purple)
+        assets_dir = Path(__file__).parent / "assets"
+        self.surf = pygame.image.load(assets_dir / "spacecraft.png")
 
         spawn_loc = ((width // 2, height // 2),)
         self.rect = self.surf.get_rect(center=spawn_loc)
