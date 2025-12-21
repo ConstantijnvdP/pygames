@@ -31,6 +31,9 @@ def main():
     SPAWN_STAR = pygame.USEREVENT + 2
     pygame.time.set_timer(SPAWN_STAR, 100)
 
+    # Setup game clock
+    clock = pygame.time.Clock()
+
     running = True
     # Game loop
     while running:
@@ -80,6 +83,9 @@ def main():
 
         # rect = surf.get_rect()
         pygame.display.flip()
+
+        # Lock framerate
+        clock.tick(30)
 
 
 if __name__ == "__main__":
