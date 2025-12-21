@@ -1,4 +1,5 @@
 import random
+from pathlib import Path
 import pygame
 
 
@@ -14,12 +15,8 @@ class Enemy(pygame.sprite.Sprite):
         """
         super().__init__()
 
-        width = 20
-        height = 10
-        self.surf = pygame.Surface((width, height))
-
-        white = (255, 255, 255)
-        self.surf.fill(white)
+        assets_dir = Path(__file__).parent / "assets"
+        self.surf = pygame.image.load(assets_dir / "missile.png")
 
         random_spawn_loc = (
             random.randint(screen_width + 20, screen_width + 100),

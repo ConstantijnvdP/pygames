@@ -29,8 +29,16 @@ class Player(pygame.sprite.Sprite):
         self.bottom_bound = wasd_bound[2]
         self.right_bound = wasd_bound[3]
 
-        width = 75
-        height = 25
+        super().__init__()
+
+        assets_dir = Path(__file__).parent / "assets"
+        self.surf = pygame.image.load(assets_dir / "spacecraft.png")
+
+        width = self.surf.get_width()
+        height = self.surf.get_height()
+        spawn_loc = ((width // 2, height // 2),)
+        self.rect = self.surf.get_rect(center=spawn_loc)
+
         # Check that character fits in bounds
         assert width <= self.right_bound - self.left_bound, (
             f"Character width ({width}) does not fit in bounds [{self.left_bound}, {self.right_bound}]"
@@ -38,14 +46,6 @@ class Player(pygame.sprite.Sprite):
         assert height <= self.bottom_bound - self.top_bound, (
             f"Character height ({height}) does not fit in bounds [{self.bottom_bound}, {self.top_bound}]"
         )
-
-        super().__init__()
-
-        assets_dir = Path(__file__).parent / "assets"
-        self.surf = pygame.image.load(assets_dir / "spacecraft.png")
-
-        spawn_loc = ((width // 2, height // 2),)
-        self.rect = self.surf.get_rect(center=spawn_loc)
 
         self.speed = 5
 

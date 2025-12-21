@@ -2,6 +2,7 @@ import pygame
 
 from real_python.player import Player
 from real_python.enemy import Enemy
+from real_python.star import Star
 
 from pygame.locals import (
     K_ESCAPE,
@@ -20,12 +21,15 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     player = Player(wasd_bound=(0, 0, SCREEN_HEIGHT, SCREEN_WIDTH))
     enemies = pygame.sprite.Group()
+    stars = pygame.sprite.Group()
     all_sprites = pygame.sprite.Group()
     all_sprites.add(player)
 
-    # Create event for spawning an enemy
+    # Create event for spawning enemies/stars
     SPAWN_ENEMY = pygame.USEREVENT + 1  # unique integer event ID
     pygame.time.set_timer(SPAWN_ENEMY, 250)
+    SPAWN_STAR = pygame.USEREVENT + 2
+    pygame.time.set_timer(SPAWN_STAR, 100)
 
     running = True
     # Game loop
@@ -48,12 +52,19 @@ def main():
                 enemies.add(new_enemy)
                 all_sprites.add(new_enemy)
 
+            # check to spawn star
+            elif event.type == SPAWN_STAR:
+                new_star = Star(screen_width=SCREEN_WIDTH, screen_height=SCREEN_HEIGHT)
+                stars.add(new_star)
+                all_sprites.add(new_star)
+
         # Move player
         pressed_keys = pygame.key.get_pressed()
         player.move(pressed_keys)
 
         # Move enemies
         enemies.update()
+        stars.update()
 
         # Create background
         screen.fill((0, 0, 0))
