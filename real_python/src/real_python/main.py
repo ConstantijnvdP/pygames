@@ -27,7 +27,7 @@ def main():
 
     # Create event for spawning enemies/stars
     SPAWN_ENEMY = pygame.USEREVENT + 1  # unique integer event ID
-    pygame.time.set_timer(SPAWN_ENEMY, 250)
+    pygame.time.set_timer(SPAWN_ENEMY, 500)
     SPAWN_STAR = pygame.USEREVENT + 2
     pygame.time.set_timer(SPAWN_STAR, 100)
 

@@ -16,7 +16,7 @@ class Enemy(pygame.sprite.Sprite):
         super().__init__()
 
         assets_dir = Path(__file__).parent / "assets"
-        self.surf = pygame.image.load(assets_dir / "missile.png")
+        self.surf = pygame.image.load(assets_dir / "asteroid.png")
 
         random_spawn_loc = (
             random.randint(screen_width + 20, screen_width + 100),
