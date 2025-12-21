@@ -31,7 +31,7 @@ def main():
 
     # Init assets
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    player = Player()
+    player = Player(wasd_bound=(0, 0, SCREEN_HEIGHT, SCREEN_WIDTH))
 
     running = True
     # Game loop
@@ -41,7 +41,7 @@ def main():
 
         # Move player
         pressed_keys = pygame.key.get_pressed()
-        player.update(pressed_keys)
+        player.move(pressed_keys)
 
         # Create background
         screen.fill((255, 255, 255))
